@@ -1,0 +1,20 @@
+# secrets: never commit these
+.env
+.env.*
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# personal chat logs written by the bot
+chat_history.json
+test_history.json
+
+# local vector database (rebuilt by load_docs.py)
+chroma_db/
+
+# product spec text copied from Apple's website stays local
+docs/*.txt
+!docs/faq.txt
