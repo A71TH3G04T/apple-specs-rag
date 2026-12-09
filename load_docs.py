@@ -1,13 +1,13 @@
 import os
-import chromadb
-from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+import chromadb                          # NEW
+from dotenv import load_dotenv           # NEW
+from google import genai                 # NEW
+from google.genai import types           # NEW
 
 DOCS_FOLDER = "docs"
 CHUNK_SIZE = 800
 
-# ---------- SETUP: connect to Gemini ----------
+# ---------- NEW: connect to Gemini ----------
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
 if not api_key:
@@ -57,7 +57,7 @@ for filename in sorted(os.listdir(DOCS_FOLDER)):
 print("total chunks:", len(all_chunks))
 
 
-# ---------- 2. EMBED ALL CHUNKS ----------
+# ---------- NEW: 2. EMBED ALL CHUNKS ----------
 texts = [c["text"] for c in all_chunks]
 
 result = client.models.embed_content(
@@ -69,7 +69,7 @@ vectors = [e.values for e in result.embeddings]
 print("vectors made:", len(vectors))
 
 
-# ---------- 3. STORE IN CHROMA, WITH TAGS ----------
+# ---------- NEW: 3. STORE IN CHROMA, WITH TAGS ----------
 chroma = chromadb.PersistentClient(path="./chroma_db")
 collection = chroma.get_or_create_collection(name="apple_products")
 
@@ -84,6 +84,6 @@ collection.upsert(
 )
 print("stored in Chroma:", collection.count())
 
-# peek at the last stored chunk's tag (works even with only one file in docs/)
-sample = collection.get(ids=[ids[-1]], include=["metadatas"])
-print(ids[-1], "tag:", sample["metadatas"][0])
+# peek at one stored chunk's tag
+sample = collection.get(ids=["chunk5"], include=["metadatas"])
+print("chunk5 tag:", sample["metadatas"][0])
